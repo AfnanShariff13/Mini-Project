@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="manage-quiz.html">Manage Quizzes</a></li>
+            <li><a href="manage-users.html">Manage Users</a></li>
+            <li><a href="admin-results.html">All Quiz Results</a></li>
+            <li><a href="#" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="dashboardTitle">Dashboard</h1>
+        </div>
+        <div class="cards">
+            <a href="manage-users.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon" id="user-icon"><i class="fas fa-users"></i></div>
+                    <div class="card-content">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                </div>
+            </a>
+            <a href="manage-quiz.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon" id="quiz-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="card-content">
+                        <h3>Total Quizzes</h3>
+                        <p id="totalQuizzes">0</p>
+                    </div>
+                </div>
+            </a>
+            <a href="admin-results.html" class="card-link">
+                <div class="card">
+                    <div class="card-icon" id="result-icon"><i class="fas fa-poll"></i></div>
+                    <div class="card-content">
+                        <h3>Total Results</h3>
+                        <p id="totalResults">0</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Error message and retry button -->
+        <div id="dashboardError"></div>
+        <button id="dashboardRetryBtn" onclick="loadDashboardCounts()">Retry</button>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

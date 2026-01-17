@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Online Quiz Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --text-primary: #333;
+            --primary-green: #4CAF50;
+            --primary-green-dark: #45a049;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e8f5e8;
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contact Modal Styles */
+        .modal {
+            display: flex; /* Use flex for centering */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+
+
+        .welcome-container {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--text-primary);
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            /* Animation will be handled by JS */
+        }
+
+        .subheading {
+            /* Hide until typing animation starts */
+            visibility: hidden;
+            opacity: 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #666;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards;
+        }
+
+        .glow-button {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            /* Hide until animations are done */
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .glow-button i {
+            margin-right: 8px;
+        }
+        .glow-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.5);
+        }
+
+        .glow-button:active {
+            transform: translateY(-1px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        /* Shine effect on hover */
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.75s ease;
+        }
+
+        .glow-button:hover::before {
+            left: 150%;
+        }
+
+
+        .fade-in-scale {
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: scale(1);
+            animation: fadeInScale 0.6s ease-out forwards, buttonPulse 2s ease-in-out 0.6s infinite;
+        }
+
+        @keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(76, 175, 80, 0.6);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subheading {
+                font-size: 1.1rem;
+            }
+            .glow-button {
+                padding: 0.8rem 1.6rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .subheading {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <button class="nav-btn" id="about-btn">About Us</button>
+        <button class="nav-btn" id="contact-btn">Contact Us</button>
+    </div>
+    <div class="welcome-container">
+        <div class="content">
+            <h1>Welcome to the Interactive Online Quiz Platform</h1>
+            <p class="subheading">Test your knowledge and challenge yourself — fun learning starts here!</p>
+            <div id="userContent">
+                <button class="glow-button"><i class="fas fa-arrow-right"></i>Proceed</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('about-modal')">&times;</button>
+            <h2><i class="fas fa-info-circle"></i>About Us</h2>
+            <p>Welcome to the Interactive Online Quiz Platform! We're passionate about making learning fun and engaging through interactive quizzes.</p>
+            <p>Our platform offers a wide variety of quizzes across different categories and a supportive environment to challenge yourself and learn.</p>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('contact-modal')">&times;</button>
+            <h2><i class="fas fa-envelope"></i>Contact Us</h2>
+            <p>We'd love to hear from you! Reach out to us for any questions, feedback, or support.</p>
+            <p class="contact-info"><strong>Email:</strong> support@quizplatform.com<br>
+            <strong>Phone:</strong> +1 (555) 123-4567</p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const heading = document.querySelector('h1');
+            const subheading = document.querySelector('.subheading');
+            const startButton = document.querySelector('.glow-button');
+            const contactBtn = document.querySelector('#contact-btn');
+
+            const headingText = heading.textContent;
+            const subheadingText = subheading.textContent;
+
+            heading.innerHTML = '';
+            subheading.innerHTML = '';
+
+            function typeWriter(element, text, speed, callback) {
+                let i = 0;
+                element.style.visibility = 'visible';
+                element.style.opacity = '1';
+
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else {
+                        if (callback) {
+                            callback();
+                        }
+                    }
+                }
+                type();
+            }
+
+            // About modal functions
+            const aboutBtn = document.querySelector('#about-btn');
+            aboutBtn.addEventListener('click', () => {
+                document.getElementById('about-modal').classList.add('show');
+            });
+
+            // Contact modal functions
+            contactBtn.addEventListener('click', () => {
+                document.getElementById('contact-modal').classList.add('show');
+            });
+
+            window.closeModal = function(modalId) {
+                document.getElementById(modalId).classList.remove('show');
+            };
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                const aboutModal = document.getElementById('about-modal');
+                const contactModal = document.getElementById('contact-modal');
+                if (event.target === aboutModal || event.target === contactModal) {
+                    aboutModal.classList.remove('show');
+                    contactModal.classList.remove('show');
+                }
+            });
+
+            // Start typing the main heading
+            setTimeout(() => {
+                typeWriter(heading, headingText, 70, () => {
+                    // After heading, type subheading
+                    setTimeout(() => {
+                        typeWriter(subheading, subheadingText, 40, () => {
+                            // After subheading, show the button and set its action
+                            startButton.innerHTML = '<i class="fas fa-arrow-right"></i> Proceed';
+                            startButton.onclick = () => window.location.href = 'login.html';
+                            startButton.classList.add('fade-in-scale');
+                        });
+                    }, 500); // 500ms delay before starting subheading
+                });
+            }, 500); // 500ms delay before starting everything
+        });
+    </script>
+</body>
+</html>

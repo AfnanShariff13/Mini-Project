@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quiz Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --primary-green-dark: #45a049;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #ddd;
+            --bg-light: #f9f9f9;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #e8f5e8;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .back-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-green-dark);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-green);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .error-message i {
+            font-size: 3rem;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+        .retry-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: var(--primary-green-dark);
+        }
+
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .results-list h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .result-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .result-score.excellent { color: #28a745; }
+        .result-score.good { color: #17a2b8; }
+        .result-score.average { color: #ffc107; }
+        .result-score.poor { color: #dc3545; }
+
+        .result-details {
+            text-align: right;
+        }
+
+        .result-percentage {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .result-status {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .no-results p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .start-quiz-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .start-quiz-btn:hover {
+            background: var(--primary-green-dark);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .results-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .result-details {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Quiz Results</h1>
+            <button id="backBtn" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+        </header>
+
+        <div id="resultsContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading your results...</p>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Failed to load results. Please try again.</p>
+            <button id="retryBtn" class="retry-btn">Retry</button>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        const accessToken = localStorage.getItem('accessToken');
+        if (!accessToken) {
+            window.location.replace('login.html');
+        }
+
+        // DOM elements
+        const resultsContainer = document.getElementById('resultsContainer');
+        const errorMessage = document.getElementById('errorMessage');
+        const backBtn = document.getElementById('backBtn');
+        const retryBtn = document.getElementById('retryBtn');
+
+        // Event listeners
+        backBtn.addEventListener('click', () => {
+            window.location.href = 'user-dashboard.html';
+        });
+
+        retryBtn.addEventListener('click', loadResults);
+
+        // Load results function
+        async function loadResults() {
+            try {
+                // Show loading
+                resultsContainer.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading your results...</p>
+                    </div>
+                `;
+                errorMessage.style.display = 'none';
+
+                const response = await fetch('http://127.0.0.1:8000/api/results-list/', {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const results = await response.json();
+
+                    if (results.length === 0) {
+                        resultsContainer.innerHTML = `
+                            <div class="no-results">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>No Results Yet</h3>
+                                <p>You haven't taken any quizzes yet. Start your first quiz to see your results here!</p>
+                                <button onclick="window.location.href='quiz.html'" class="start-quiz-btn">
+                                    <i class="fas fa-play"></i> Start Quiz
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        displayResults(results);
+                    }
+                } else if (response.status === 401) {
+                    // Token expired or invalid
+                    localStorage.clear();
+                    window.location.replace('login.html');
+                } else {
+                    throw new Error('Failed to load results');
+                }
+            } catch (error) {
+                console.error('Error loading results:', error);
+                resultsContainer.innerHTML = '';
+                errorMessage.style.display = 'block';
+            }
+        }
+
+        // Display results function
+        function displayResults(results) {
+            const resultsHTML = `
+                <div class="results-summary">
+                    <div class="summary-card">
+                        <h3>Total Quizzes Taken</h3>
+                        <div class="summary-value">${results.length}</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Average Score</h3>
+                        <div class="summary-value">${calculateAverageScore(results)}%</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Best Score</h3>
+                        <div class="summary-value">${getBestScore(results)}%</div>
+                    </div>
+                </div>
+
+                <div class="results-list">
+                    <h2>Quiz History</h2>
+                    <div class="results-grid">
+                        ${results.map(result => `
+                            <div class="result-card">
+                                <div class="result-header">
+                                    <div class="result-date">${formatDate(result.created_at)}</div>
+                                    <div class="result-score ${getScoreClass(result.score, result.total_questions)}">
+                                        ${result.score}/${result.total_questions}
+                                    </div>
+                                    <div class="result-category">${result.quiz}</div>
+                                </div>
+                                <div class="result-details">
+                                    <div class="result-percentage">
+                                        ${Math.round((result.score / result.total_questions) * 100)}%
+                                    </div>
+                                    <div class="result-status">
+                                        ${getResultStatus(result.score, result.total_questions)}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            resultsContainer.innerHTML = resultsHTML;
+        }
+
+        // Helper functions
+        function calculateAverageScore(results) {
+            const totalScore = results.reduce((sum, result) => sum + (result.score / result.total_questions), 0);
+            return Math.round((totalScore / results.length) * 100);
+        }
+
+        function getBestScore(results) {
+            const bestResult = results.reduce((best, current) =>
+                (current.score / current.total_questions) > (best.score / best.total_questions) ? current : best
+            );
+            return Math.round((bestResult.score / bestResult.total_questions) * 100);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function getScoreClass(score, total) {
+            const percentage = (score / total) * 100;
+            if (percentage >= 80) return 'excellent';
+            if (percentage >= 60) return 'good';
+            if (percentage >= 40) return 'average';
+            return 'poor';
+        }
+
+        function getResultStatus(score, total) {
+            const percentage = (score / total) * 100;
+            if (percentage >= 80) return 'Excellent!';
+            if (percentage >= 60) return 'Good job!';
+            if (percentage >= 40) return 'Keep practicing!';
+            return 'Needs improvement';
+        }
+
+        // Load results on page load
+        loadResults();
+    </script>
+</body>
+</html>

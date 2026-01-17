@@ -1,0 +1,635 @@
+:root {
+    --text-primary: #333;
+    --text-secondary: #666;
+    --primary-green: #4CAF50;
+    --primary-green-dark: #45a049;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: #e8f5e8;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* New styles for left navigation */
+.left-nav {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 10px;
+}
+
+.right-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 10px;
+}
+
+.animated-btn {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.5s ease-out forwards, pulse 2s ease-in-out infinite 0.5s;
+    animation-delay: 0s;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* End of new styles */
+
+/* Navigation Styles */
+
+.nav-btn {
+    background: white;
+    color: #333;
+    border: 2px solid #007bff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: none; /* Remove default animation */
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 1);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+    transition: all 0.1s ease;
+}
+
+.nav-btn i {
+    font-size: 16px;
+}
+
+/* Admin Navbar */
+.navbar {
+    background: #fff;
+    padding: 0 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: flex-end; /* Aligns content to the right */
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.welcome-container {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    will-change: transform, opacity;
+}
+
+.particle-1 {
+    width: 60px;
+    height: 60px;
+    top: 10%;
+    left: 10%;
+    animation: float1 30s ease-in-out infinite, fadeInOut1 12s ease-in-out infinite;
+}
+
+.particle-2 {
+    width: 40px;
+    height: 40px;
+    top: 20%;
+    right: 10%;
+    animation: float2 35s ease-in-out infinite, fadeInOut2 15s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.particle-3 {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    left: 20%;
+    animation: float3 40s ease-in-out infinite, fadeInOut3 18s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+.particle-4 {
+    width: 50px;
+    height: 50px;
+    top: 60%;
+    right: 20%;
+    animation: float4 32s ease-in-out infinite, fadeInOut1 14s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.particle-5 {
+    width: 70px;
+    height: 70px;
+    bottom: 10%;
+    right: 30%;
+    animation: float5 38s ease-in-out infinite, fadeInOut2 16s ease-in-out infinite;
+    animation-delay: 3s;
+}
+
+/* Floating animations */
+@keyframes float1 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(40px, -20px) rotate(90deg);
+    }
+    50% {
+        transform: translate(80px, 0px) rotate(180deg);
+    }
+    75% {
+        transform: translate(40px, 20px) rotate(270deg);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-30px, 25px) rotate(-90deg);
+    }
+    50% {
+        transform: translate(-60px, 50px) rotate(-180deg);
+    }
+    75% {
+        transform: translate(-30px, 25px) rotate(-270deg);
+    }
+}
+
+@keyframes float3 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(50px, -30px) rotate(120deg);
+    }
+    66% {
+        transform: translate(-25px, -40px) rotate(240deg);
+    }
+}
+
+@keyframes float4 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-40px, -30px) rotate(-80deg);
+    }
+    50% {
+        transform: translate(-20px, -60px) rotate(-160deg);
+    }
+    75% {
+        transform: translate(20px, -30px) rotate(-240deg);
+    }
+}
+
+@keyframes float5 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    20% {
+        transform: translate(-50px, 15px) rotate(72deg);
+    }
+    40% {
+        transform: translate(-75px, -15px) rotate(144deg);
+    }
+    60% {
+        transform: translate(-40px, -40px) rotate(216deg);
+    }
+    80% {
+        transform: translate(-15px, -25px) rotate(288deg);
+    }
+}
+
+/* Opacity fade animations */
+@keyframes fadeInOut1 {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes fadeInOut2 {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes fadeInOut3 {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.35; }
+}
+/*
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #333;
+    max-width: 800px;
+    padding: 2rem;
+    animation: contentFadeIn 1s ease-out 0.5s both;
+}*/
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/*
+.text-container {
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 1.2s forwards;
+}*/
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem; /* Adds space below the title */
+}
+
+.tagline {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeInTagline 0.8s ease-out 2.5s forwards;
+}
+
+@keyframes fadeInTagline {
+    to {
+        opacity: 1;
+    }
+}
+
+.glow-button {
+    position: relative;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out 3s forwards, buttonPulse 2s ease-in-out 3.5s infinite;
+}
+
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+.glow-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(76, 175, 80, 0.5);
+}
+
+.glow-button:active {
+    transform: translateY(-1px) scale(1.02);
+    transition: all 0.1s ease;
+}
+
+.button-glow {
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4), 0 0 20px rgba(76, 175, 80, 0.3);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* New Dashboard Layout */
+.dashboard-header {
+    position: relative;
+    z-index: 10;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.content {
+    position: relative;
+    z-index: 5;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 2rem auto;
+    animation: contentFadeIn 1s ease-out 0.5s both;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.main-card, .stats-card {
+    background: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-card {
+    text-align: center;
+}
+
+.main-card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.main-card p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.stats-card h3 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-item i {
+    font-size: 2rem;
+    color: var(--primary-green);
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Fade out animation */
+.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+
+
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .glow-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .particle {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .typing-text, .typing-text2 {
+        animation-duration: 1.5s;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+#user-icon { color: #3b82f6; }
+#quiz-icon { color: #10b981; }
+#result-icon { color: #ef4444; }
+
+.card-content h3 {
+    margin: 0;
+    font-weight: 500;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Feature cards styles */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 250px;
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out 2s forwards;
+}
+
+.feature-card:nth-child(1) { animation-delay: 2s; }
+.feature-card:nth-child(2) { animation-delay: 2.2s; }
+.feature-card:nth-child(3) { animation-delay: 2.4s; }
+
+.feature-card i {
+    font-size: 3rem;
+    color: var(--primary-green);
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
